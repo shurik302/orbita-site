@@ -1,5 +1,5 @@
-# Local tooling state
-.claude/settings.local.json
+# Local tooling state (permissions, generated agent skills)
+.claude/
 
 # Netlify CLI local state
 .netlify/
