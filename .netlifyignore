@@ -1,0 +1,9 @@
+# Files excluded from `netlify deploy` uploads (the site itself is plain static files)
+node_modules
+.git
+.claude
+.netlify
+package.json
+package-lock.json
+.gitignore
+.netlifyignore

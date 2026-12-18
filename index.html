@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORBITA — цифровая студия полного цикла</title>
+  <meta name="description" content="ORBITA — независимая цифровая студия: веб-разработка, брендинг, моушн и 3D. Не больше трёх проектов одновременно." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%238b5cf6'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='5.5' fill='none' stroke='%2322d3ee' stroke-width='2' transform='rotate(-28 16 16)'/%3E%3C/svg%3E" />
+  <script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('orbita-theme')||'dark')}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js"></script>
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-primary to-accent z-[100]"></div>
+
+  <!-- ================= Header ================= -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0" aria-label="ORBITA — на главную">
+          <svg viewBox="0 0 32 32" class="w-7 h-7" aria-hidden="true">
+            <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <circle cx="16" cy="16" r="5" fill="url(#logoGrad)"/>
+            <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="url(#logoGrad)" stroke-width="1.6" transform="rotate(-28 16 16)"/>
+            <circle cx="26.6" cy="9.8" r="2" fill="#22d3ee"/>
+          </svg>
+          <span class="font-display font-bold text-sm tracking-[0.28em] text-content">ORBITA</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-0.5" aria-label="Основная навигация">
+          <a class="nav-link" data-nav-link="index" href="index.html">Главная</a>
+          <a class="nav-link" data-nav-link="services" href="services.html">Услуги</a>
+          <a class="nav-link" data-nav-link="work" href="work.html">Работы</a>
+          <a class="nav-link" data-nav-link="blog" href="blog.html">Блог</a>
+          <a class="nav-link" data-nav-link="about" href="about.html">О студии</a>
+          <a class="nav-link" data-nav-link="contact" href="contact.html">Контакты</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button data-cmd-k-btn class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line text-xs text-content-faint hover:text-content hover:border-primary/50 transition-colors" title="Командная палитра">
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.9 3.5l4.3 4.3a1 1 0 01-1.4 1.4l-4.3-4.3A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+            <kbd class="hidden xl:inline">Ctrl</kbd><kbd class="hidden xl:inline">K</kbd>
+          </button>
+          <button data-theme-toggle class="w-9 h-9 rounded-lg border border-line flex items-center justify-center text-content-muted hover:text-content hover:border-primary/50 transition-colors" aria-label="Переключить тему">
+            <svg data-icon-sun viewBox="0 0 20 20" fill="currentColor" class="w-4.5 h-4.5" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            <svg data-icon-moon viewBox="0 0 20 20" fill="currentColor" class="hidden" width="18" height="18" aria-hidden="true"><path d="M17.293 13.293a8 8 0 11-10.586-10.586A9.999 9.999 0 0017.293 13.293z"/></svg>
+          </button>
+          <a href="contact.html" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-primary to-accent text-white hover:shadow-glow transition-shadow">Обсудить проект</a>
+          <button id="mobile-menu-btn" class="lg:hidden w-9 h-9 rounded-lg border border-line flex items-center justify-center text-content-muted hover:text-content transition-colors" aria-expanded="false" aria-label="Открыть меню">
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5" aria-hidden="true"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden mx-4 mt-1 rounded-2xl glass p-2 shadow-2xl"></div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ================= Hero ================= -->
+    <section class="relative overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
+      <div class="orb w-[420px] h-[420px] bg-primary/40 -top-32 -left-32" style="animation-delay:-2s"></div>
+      <div class="orb w-[360px] h-[360px] bg-accent/30 top-24 -right-24" style="animation-delay:-5s"></div>
+
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 text-xs font-medium text-content-muted reveal">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            Свободен один слот на первый квартал
+          </div>
+
+          <h1 class="mt-6 font-display text-4xl sm:text-6xl font-bold leading-[1.08] text-content reveal" data-delay="80">
+            Цифровая студия<br />
+            <span class="text-gradient">полного цикла</span>
+          </h1>
+
+          <p class="mt-7 text-lg sm:text-xl text-content-muted leading-relaxed max-w-2xl reveal" data-delay="160">
+            Проектируем, рисуем и программируем
+            <span id="typed-word" class="caret font-semibold text-primary-soft"></span>
+            — от первого брифа до запуска и орбитального сопровождения. Без конвейера, без джунов на потоке.
+          </p>
+
+          <div class="mt-10 flex flex-wrap gap-4 reveal" data-delay="240">
+            <a href="work.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-primary to-accent text-white hover:shadow-glow-lg transition-shadow">
+              Смотреть работы
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path fill-rule="evenodd" d="M10.3 3.3a1 1 0 011.4 0l6 6a1 1 0 010 1.4l-6 6a1 1 0 01-1.4-1.4L15 10H3a1 1 0 110-2h12l-4.7-4.7a1 1 0 010-1.4z" clip-rule="evenodd"/></svg>
+            </a>
+            <a href="contact.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold border border-line text-content hover:border-primary/60 hover:bg-elevated transition-colors">
+              Обсудить проект
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <dl class="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl reveal" data-delay="320">
+            <div>
+              <dt class="text-xs text-content-faint order-2">проектов запущено</dt>
+              <dd class="font-display text-3xl font-bold text-content" data-counter="64" data-suffix="+">0</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-content-faint">лет на орбите</dt>
+              <dd class="font-display text-3xl font-bold text-content" data-counter="7">0</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-content-faint">стран-клиентов</dt>
+              <dd class="font-display text-3xl font-bold text-content" data-counter="9">0</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-content-faint">возвращаются снова</dt>
+              <dd class="font-display text-3xl font-bold text-content" data-counter="98" data-suffix="%">0</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Decorative planet -->
+      <div class="hidden xl:block absolute right-[-140px] top-1/2 -translate-y-1/2 w-[440px] h-[440px] pointer-events-none reveal zoom" data-delay="400">
+        <div class="absolute inset-0 rounded-full" style="background: radial-gradient(circle at 32% 30%, #a78bfa 0%, #6d28d9 42%, #1e1b4b 78%, #0a0a1a 100%); box-shadow: inset -30px -24px 70px rgba(0,0,0,.55), 0 0 120px rgba(139,92,246,.35);"></div>
+        <div class="absolute inset-[-38px] rounded-full border border-primary/25 animate-spin-slow" style="border-style:dashed"></div>
+        <div class="absolute inset-[-84px] rounded-full border border-accent/15"></div>
+        <div class="absolute top-[6%] left-[10%] w-3 h-3 rounded-full bg-accent shadow-accent animate-float"></div>
+      </div>
+    </section>
+
+    <!-- ================= Client marquee ================= -->
+    <section class="border-y border-line bg-surface/40 py-7 overflow-hidden" aria-label="Клиенты студии">
+      <p class="text-center text-[11px] uppercase tracking-[0.3em] text-content-faint mb-5">Нам доверяют свои орбиты</p>
+      <div class="marquee relative" style="mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)">
+        <div class="marquee-track gap-14 px-7">
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">NEBULA</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">PULSAR</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">AURORA</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">QUANTUM</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">TERRA</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">HELIO</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">SIGNAL</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">VOYAGE</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">COSMOLAB</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">ORBITEX</span>
+          <!-- duplicate for seamless loop -->
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">NEBULA</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">PULSAR</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">AURORA</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">QUANTUM</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">TERRA</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">HELIO</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">SIGNAL</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">VOYAGE</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">COSMOLAB</span>
+          <span class="font-display text-lg text-content-faint hover:text-primary-soft transition-colors whitespace-nowrap">ORBITEX</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Services preview ================= -->
+    <section class="py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Что мы делаем</p>
+          <h2 class="mt-3 font-display text-3xl sm:text-4xl font-bold text-content">Три траектории роста для вашего продукта</h2>
+          <p class="mt-4 text-content-muted">Каждый проект начинается с одного из трёх маршрутов — и все они заканчиваются работающим продуктом, а не презентацией.</p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <a href="services.html#web" class="tilt group relative rounded-2xl border border-line bg-surface/70 p-7 hover:border-primary/60 hover:shadow-glow reveal">
+            <div class="tilt-inner">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-glow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" class="w-6 h-6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-semibold text-content">Веб-разработка</h3>
+              <p class="mt-2.5 text-sm text-content-muted leading-relaxed">Сайты, магазины и веб-приложения на современном стеке. Скорость, SEO и админки, которые не пугают.</p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-soft">Подробнее <span class="group-hover:translate-x-1 transition-transform">→</span></span>
+            </div>
+          </a>
+
+          <a href="services.html#brand" class="tilt group relative rounded-2xl border border-line bg-surface/70 p-7 hover:border-primary/60 hover:shadow-glow reveal" data-delay="100">
+            <div class="tilt-inner">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-primary flex items-center justify-center shadow-glow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" class="w-6 h-6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42"/></svg>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-semibold text-content">Брендинг</h3>
+              <p class="mt-2.5 text-sm text-content-muted leading-relaxed">Идентичность, которая работает без логотипа: нейминг, айдентика, тон голоса и гайдлайны для команды.</p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-soft">Подробнее <span class="group-hover:translate-x-1 transition-transform">→</span></span>
+            </div>
+          </a>
+
+          <a href="services.html#motion" class="tilt group relative rounded-2xl border border-line bg-surface/70 p-7 hover:border-primary/60 hover:shadow-glow reveal" data-delay="200">
+            <div class="tilt-inner">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent to-emerald-400 flex items-center justify-center shadow-accent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" class="w-6 h-6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-semibold text-content">Моушн и 3D</h3>
+              <p class="mt-2.5 text-sm text-content-muted leading-relaxed">Анимационные фильмы, WebGL-конфигураторы и интерактив, который удерживает внимание.</p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-soft">Подробнее <span class="group-hover:translate-x-1 transition-transform">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Featured work ================= -->
+    <section class="py-24 border-t border-line bg-surface/30">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6 reveal">
+          <div class="max-w-xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Избранные кейсы</p>
+            <h2 class="mt-3 font-display text-3xl sm:text-4xl font-bold text-content">Проекты, которые уже на орбите</h2>
+          </div>
+          <a href="work.html" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-soft hover:text-content transition-colors">Все 9 кейсов <span>→</span></a>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <a href="work.html" class="group block rounded-2xl overflow-hidden border border-line bg-surface reveal">
+            <div class="relative h-48 overflow-hidden" style="background:linear-gradient(135deg,#7c3aed 0%,#db2777 50%,#f59e0b 100%)">
+              <div class="absolute inset-0 noise"></div>
+              <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full border-4 border-white/20 group-hover:scale-110 transition-transform duration-500"></div>
+            </div>
+            <div class="p-5">
+              <p class="text-xs text-content-faint">Nebula · 2025 · интернет-магазин</p>
+              <h3 class="mt-1.5 font-display font-semibold text-content group-hover:text-primary-soft transition-colors">Nebula Store</h3>
+              <p class="mt-2 text-sm text-content-muted">+34% конверсия в первый заказ после редизайна</p>
+            </div>
+          </a>
+          <a href="work.html" class="group block rounded-2xl overflow-hidden border border-line bg-surface reveal" data-delay="100">
+            <div class="relative h-48 overflow-hidden" style="background:linear-gradient(135deg,#0ea5e9 0%,#6366f1 55%,#a855f7 100%)">
+              <div class="absolute inset-0 noise"></div>
+              <div class="absolute -left-8 -bottom-8 w-32 h-32 rounded-full border-4 border-white/20 group-hover:scale-110 transition-transform duration-500"></div>
+            </div>
+            <div class="p-5">
+              <p class="text-xs text-content-faint">Pulsar · 2025 · финтех-дашборд</p>
+              <h3 class="mt-1.5 font-display font-semibold text-content group-hover:text-primary-soft transition-colors">Pulsar Banking</h3>
+              <p class="mt-2 text-sm text-content-muted">Дизайн-система из 120+ компонентов за 4 месяца</p>
+            </div>
+          </a>
+          <a href="work.html" class="group block rounded-2xl overflow-hidden border border-line bg-surface reveal" data-delay="200">
+            <div class="relative h-48 overflow-hidden" style="background:linear-gradient(135deg,#22d3ee 0%,#34d399 50%,#a3e635 100%)">
+              <div class="absolute inset-0 noise"></div>
+              <div class="absolute right-6 -top-10 w-36 h-36 rounded-full border-4 border-white/20 group-hover:scale-110 transition-transform duration-500"></div>
+            </div>
+            <div class="p-5">
+              <p class="text-xs text-content-faint">Aurora · 2024 · айдентика</p>
+              <h3 class="mt-1.5 font-display font-semibold text-content group-hover:text-primary-soft transition-colors">Aurora Identity</h3>
+              <p class="mt-2 text-sm text-content-muted">Паттерны из тепловых карт вместо стоковых иконок</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Testimonials ================= -->
+    <section class="py-24 relative overflow-hidden">
+      <div class="orb w-80 h-80 bg-primary/25 bottom-0 left-1/4"></div>
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative text-center reveal" id="testimonials">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10 mx-auto text-primary/50" aria-hidden="true"><path d="M9.5 5C6 5 3 8 3 11.9V19h7v-7H6.2c.2-2.3 1.7-4 3.3-4V5zm11 0c-3.5 0-6.5 3-6.5 6.9V19h7v-7h-3.8c.2-2.3 1.7-4 3.3-4V5z"/></svg>
+
+        <div class="mt-8 min-h-[180px] sm:min-h-[150px]">
+          <figure data-testi class="px-4">
+            <blockquote class="text-lg sm:text-xl text-content leading-relaxed font-medium">ORBITA сделали за 8 недель то, что наш предыдущий подрядчик обещал за год. Конверсия в заказ выросла на треть в первый же месяц.</blockquote>
+            <figcaption class="mt-5 text-sm text-content-faint"><span class="text-content-muted font-semibold">Карина Мельник</span> · сооснователь Nebula Coffee</figcaption>
+          </figure>
+          <figure data-testi class="hidden px-4">
+            <blockquote class="text-lg sm:text-xl text-content leading-relaxed font-medium">Редкость: команда, которая спорит с тобой, если ты прав недостаточно. Это стоило нам двух решений и сэкономило квартал.</blockquote>
+            <figcaption class="mt-5 text-sm text-content-faint"><span class="text-content-muted font-semibold">Павел Дорн</span> · CTO, Pulsar</figcaption>
+          </figure>
+          <figure data-testi class="hidden px-4">
+            <blockquote class="text-lg sm:text-xl text-content leading-relaxed font-medium">Анимационный фильм о запуске спутников дал нам контракты, которые не приносила ни одна презентация.</blockquote>
+            <figcaption class="mt-5 text-sm text-content-faint"><span class="text-content-muted font-semibold">Ирина Волкова</span> · директор по маркетингу, Quantum</figcaption>
+          </figure>
+        </div>
+
+        <div class="mt-8 flex justify-center gap-2">
+          <button data-testi-dot class="w-2 h-2 rounded-full bg-line transition-all duration-300" aria-label="Отзыв 1"></button>
+          <button data-testi-dot class="w-2 h-2 rounded-full bg-line transition-all duration-300" aria-label="Отзыв 2"></button>
+          <button data-testi-dot class="w-2 h-2 rounded-full bg-line transition-all duration-300" aria-label="Отзыв 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="pb-28 px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-5xl relative rounded-3xl p-[1.5px] bg-gradient-to-r from-primary via-accent to-primary reveal zoom">
+        <div class="relative rounded-3xl bg-surface px-8 py-14 sm:px-14 sm:py-16 text-center overflow-hidden noise">
+          <div class="orb w-64 h-64 bg-primary/40 -top-20 -right-16"></div>
+          <h2 class="relative font-display text-2xl sm:text-4xl font-bold text-content">Расскажите о задаче —<br class="hidden sm:block" /> ответим в течение дня</h2>
+          <p class="relative mt-4 text-content-muted max-w-xl mx-auto">Без брифов на 40 полей и созвонов на два часа. Напишите пару абзацев — предложим маршрут и честную оценку сроков.</p>
+          <div class="relative mt-9 flex flex-wrap justify-center gap-4">
+            <a href="contact.html" class="px-7 py-3.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-primary to-accent text-white hover:shadow-glow-lg transition-shadow">Написать нам</a>
+            <a href="work.html" class="px-7 py-3.5 rounded-xl text-sm font-semibold border border-line text-content hover:border-primary/60 hover:bg-elevated transition-colors">Сначала посмотреть кейсы</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="relative border-t border-line bg-surface/40 mt-auto">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <a href="index.html" class="flex items-center gap-2.5" aria-label="ORBITA">
+            <svg viewBox="0 0 32 32" class="w-6 h-6" aria-hidden="true">
+              <circle cx="16" cy="16" r="5" fill="url(#logoGrad)"/>
+              <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="url(#logoGrad)" stroke-width="1.6" transform="rotate(-28 16 16)"/>
+            </svg>
+            <span class="font-display font-bold text-xs tracking-[0.28em] text-content">ORBITA</span>
+          </a>
+          <p class="mt-4 text-sm text-content-faint leading-relaxed">Независимая цифровая студия. Не больше трёх проектов одновременно — поэтому каждый получает всех.</p>
+          <div class="mt-5 flex gap-3">
+            <a href="#" class="w-9 h-9 rounded-lg border border-line flex items-center justify-center text-content-faint hover:text-accent hover:border-accent/50 transition-colors" aria-label="Telegram">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path d="M2.5 11.2 20.4 3.6c.8-.3 1.6.4 1.4 1.3l-3 15.2c-.2.9-1.2 1.2-1.9.7l-4.7-3.4-2.3 2.2c-.6.6-1.6.2-1.6-.6v-3.6L17 7.9c.3-.3 0-.5-.4-.3L7.4 13l-4.4-1.4c-.9-.3-.9-1.1-.5-1.3z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg border border-line flex items-center justify-center text-content-faint hover:text-content hover:border-primary/50 transition-colors" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 4-2.4 4.8-4.7 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 22 12.2C22 6.6 17.5 2 12 2z"/></svg>
+            </a>
+            <button data-copy-email="hello@orbita.studio" class="w-9 h-9 rounded-lg border border-line flex items-center justify-center text-content-faint hover:text-primary-soft hover:border-primary/50 transition-colors" aria-label="Скопировать email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <nav aria-label="Навигация в подвале">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-content-faint">Навигация</h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="services.html" class="text-content-muted hover:text-primary-soft transition-colors">Услуги</a></li>
+            <li><a href="work.html" class="text-content-muted hover:text-primary-soft transition-colors">Работы</a></li>
+            <li><a href="blog.html" class="text-content-muted hover:text-primary-soft transition-colors">Блог</a></li>
+            <li><a href="about.html" class="text-content-muted hover:text-primary-soft transition-colors">О студии</a></li>
+            <li><a href="contact.html" class="text-content-muted hover:text-primary-soft transition-colors">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Услуги в подвале">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-content-faint">Услуги</h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="services.html#web" class="text-content-muted hover:text-primary-soft transition-colors">Веб-разработка</a></li>
+            <li><a href="services.html#brand" class="text-content-muted hover:text-primary-soft transition-colors">Брендинг</a></li>
+            <li><a href="services.html#motion" class="text-content-muted hover:text-primary-soft transition-colors">Моушн и 3D</a></li>
+            <li><a href="services.html#faq" class="text-content-muted hover:text-primary-soft transition-colors">Вопросы и ответы</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-content-faint">Дайджест раз в месяц</h3>
+          <p class="mt-4 text-sm text-content-faint">Разборы кейсов, находки из индустрии. Без спама, отписка в один клик.</p>
+          <form data-newsletter class="mt-4 flex gap-2" novalidate>
+            <input type="email" required placeholder="you@email.com" class="field flex-1 !py-2.5" aria-label="Email для подписки на дайджест" />
+            <button type="submit" class="px-4 rounded-xl bg-gradient-to-r from-primary to-accent text-white text-sm font-semibold hover:shadow-glow transition-shadow shrink-0" aria-label="Подписаться">→</button>
+          </form>
+          <p class="mt-4 text-sm text-content-faint">
+            <button data-copy-email="hello@orbita.studio" class="hover:text-primary-soft transition-colors underline decoration-dotted underline-offset-4">hello@orbita.studio</button>
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-content-faint">
+        <span>© <span data-year>2026</span> ORBITA Studio. Все орбиты защищены.</span>
+        <span>Сделано на HTML, CSS и JS — без бэкенда · <a href="404.html" class="hover:text-primary-soft transition-colors">проверить 404</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

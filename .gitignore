@@ -1,0 +1,8 @@
+# Local tooling state
+.claude/settings.local.json
+
+# Netlify CLI local state
+.netlify/
+
+# Local dev dependencies (netlify-cli) — not needed on the server
+node_modules/
